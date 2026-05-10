@@ -1,0 +1,31 @@
+[Unit]
+Description=RTP Call Recorder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rtp-call-recorder
+Group=rtp-call-recorder
+WorkingDirectory=/opt/rtp-call-recorder
+ExecStart=/opt/rtp-call-recorder/rtp-call-recorder \
+  -listen :10000 \
+  -server-addr 203.0.113.10 \
+  -output /var/lib/rtp-call-recorder/recordings \
+  -outbox /var/lib/rtp-call-recorder/outbox \
+  -idle-timeout 12s \
+  -media-start-port 10100 \
+  -media-end-port 10998 \
+  -advertise-media-start-port 45100 \
+  -advertise-media-end-port 45998 \
+  -ingest-url http://127.0.0.1:8000/internal/v1/recordings \
+  -ingest-token change-me
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
